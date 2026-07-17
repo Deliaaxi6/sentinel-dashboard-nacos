@@ -1,0 +1,46 @@
+# IntelliJ project files
+.idea/
+*.iml
+out
+gen
+
+# Visual Studio Code
+.history/
+
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+!/.mvn/wrapper/maven-wrapper.jar
+
+# Eclipse
+.classpath
+.settings/
+.project
+bin/
+
+# System related
+*.DS_Store
+Thumbs.db
+
+# flattened pom file
+.flattened-pom.xml
+node_modules/
+
+# Local deployment and release artifacts
+release/
+*.log
+*.pid
+*.7z
+
+# Local environment files; commit only the example files
+.env
+*.env
+!.env.example
+!*.env.example

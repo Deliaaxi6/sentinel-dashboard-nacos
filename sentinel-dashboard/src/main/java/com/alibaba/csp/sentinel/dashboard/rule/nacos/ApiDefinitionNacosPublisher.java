@@ -1,0 +1,29 @@
+package com.alibaba.csp.sentinel.dashboard.rule.nacos;
+
+import com.alibaba.csp.sentinel.dashboard.datasource.entity.gateway.ApiDefinitionEntity;
+import com.alibaba.csp.sentinel.dashboard.rule.DynamicRulePublisher;
+import com.alibaba.csp.sentinel.util.StringUtil;
+import com.alibaba.nacos.api.config.ConfigService;
+import com.alibaba.fastjson.JSON;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+
+@Component("apiDefinitionNacosPublisher")
+public class ApiDefinitionNacosPublisher implements DynamicRulePublisher<List<ApiDefinitionEntity>> {
+
+    @Autowired
+    private ConfigService configService;
+
+    @Override
+    public void publish(String app, List<ApiDefinitionEntity> rules) throws Exception {
+        if (StringUtil.isBlank(app)) {
+            return;
+        }
+        configService.publishConfig(
+                NacosRuleUtil.getGatewayApiDataId(app),
+                NacosRuleUtil.GROUP_ID,
+                JSON.toJSONString(rules));
+    }
+}
